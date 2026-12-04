@@ -101,14 +101,14 @@ namespace http {
     }
     @endcode
 
-    @see capy::ContextAwaitable, WriteSink, capy::awaitable_decomposes_to
+    @see capy::ContextAwaitable, WriteSink, capy::AwaitableDecomposesTo
 */
 template<typename T>
 concept BufferSource =
     requires(T& src, std::span<capy::const_buffer> dest, std::size_t n)
     {
         { src.pull(dest) } -> capy::ContextAwaitable;
-        requires capy::awaitable_decomposes_to<
+        requires capy::AwaitableDecomposesTo<
             decltype(src.pull(dest)),
             std::error_code, std::span<capy::const_buffer>>;
         src.consume(n);
