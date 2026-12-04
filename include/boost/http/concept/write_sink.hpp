@@ -137,7 +137,7 @@ namespace http {
     @endcode
 
     @see capy::WriteStream, capy::ContextAwaitable, ConstBufferSequence,
-        capy::awaitable_decomposes_to
+        capy::AwaitableDecomposesTo
 */
 template<typename T>
 concept WriteSink =
@@ -145,15 +145,15 @@ concept WriteSink =
     requires(T& sink, capy::const_buffer_archetype buffers)
     {
         { sink.write(buffers) } -> capy::ContextAwaitable;
-        requires capy::awaitable_decomposes_to<
+        requires capy::AwaitableDecomposesTo<
             decltype(sink.write(buffers)),
             std::error_code, std::size_t>;
         { sink.write_eof(buffers) } -> capy::ContextAwaitable;
-        requires capy::awaitable_decomposes_to<
+        requires capy::AwaitableDecomposesTo<
             decltype(sink.write_eof(buffers)),
             std::error_code, std::size_t>;
         { sink.write_eof() } -> capy::ContextAwaitable;
-        requires capy::awaitable_decomposes_to<
+        requires capy::AwaitableDecomposesTo<
             decltype(sink.write_eof()),
             std::error_code>;
     };

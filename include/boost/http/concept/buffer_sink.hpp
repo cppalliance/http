@@ -116,7 +116,7 @@ namespace http {
     }
     @endcode
 
-    @see BufferSource, WriteSink, capy::ContextAwaitable, capy::awaitable_decomposes_to
+    @see BufferSource, WriteSink, capy::ContextAwaitable, capy::AwaitableDecomposesTo
 */
 template<typename T>
 concept BufferSink =
@@ -127,13 +127,13 @@ concept BufferSink =
 
         // Async: commit n bytes written
         { sink.commit(n) } -> capy::ContextAwaitable;
-        requires capy::awaitable_decomposes_to<
+        requires capy::AwaitableDecomposesTo<
             decltype(sink.commit(n)),
             std::error_code>;
 
         // Async: commit n final bytes and signal end of data
         { sink.commit_eof(n) } -> capy::ContextAwaitable;
-        requires capy::awaitable_decomposes_to<
+        requires capy::AwaitableDecomposesTo<
             decltype(sink.commit_eof(n)),
             std::error_code>;
     };

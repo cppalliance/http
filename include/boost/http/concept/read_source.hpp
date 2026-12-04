@@ -116,7 +116,7 @@ namespace http {
     @endcode
 
     @see capy::ReadStream, capy::ContextAwaitable, MutableBufferSequence,
-        capy::awaitable_decomposes_to
+        capy::AwaitableDecomposesTo
 */
 template<typename T>
 concept ReadSource =
@@ -124,7 +124,7 @@ concept ReadSource =
     requires(T& source, capy::mutable_buffer_archetype buffers)
     {
         { source.read(buffers) } -> capy::ContextAwaitable;
-        requires capy::awaitable_decomposes_to<
+        requires capy::AwaitableDecomposesTo<
             decltype(source.read(buffers)),
             std::error_code, std::size_t>;
     };
